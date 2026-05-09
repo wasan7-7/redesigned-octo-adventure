@@ -1,0 +1,219 @@
+
+/* تنسيقات عامة للموقع */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f4f8;
+  color: #333;
+}
+
+/* الهيدر والقائمة العلوية */
+header {
+  background-color: #ffffff;
+  padding: 15px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #e67e22;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  margin: 0;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #2c3e50;
+  font-weight: 600;
+  position: relative;
+  transition: 0.3s;
+}
+
+/* تأثير مرور الماوس على القائمة (الخط البرتقالي) */
+nav ul li a:hover {
+  color: #e67e22;
+}
+
+nav ul li a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: #e67e22;
+  transition: 0.3s;
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+/* برمجة القائمة المنسدلة */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 150px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+  z-index: 1;
+  border-radius: 5px;
+  top: 100%;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block; /* تظهر عند لمس كلمة الوجهات */
+}
+
+.dropdown-content a {
+  padding: 12px;
+  display: block;
+  color: #333 !important;
+  font-size: 14px;
+  text-align: right;
+}
+
+.dropdown-content a:hover {
+  background-color: #f8f9fa;
+  color: #e67e22 !important;
+}
+
+/* قسم الترحيب والصورة */
+.intro {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.main-img {
+  width: 80%;
+  max-width: 500px;
+  border-radius: 15px;
+  margin-top: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* تنسيق الجدول بعد إضافة الأعمدة الجديدة */
+table {
+  width: 95%; /* كبرنا العرض شوي عشان الأعمدة الجديدة */
+  margin: 40px auto;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden; /* عشان الزوايا تكون دائرية ومرتبة */
+}
+
+th {
+  background-color: #e67e22; /* اللون البرتقالي الهادئ اللي اخترناه */
+  color: white;
+  padding: 15px;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+}
+
+/* حركة إضافية: لما تمرر الماوس على صف في الجدول يتغير لونه */
+tr:hover {
+  background-color: #fcf3eb;
+  transition: 0.3s;
+}
+#booking-form {
+    background-color: #f9f9f9;
+    padding: 30px;
+    border-radius: 10px;
+    margin: 40px auto;
+    max-width: 600px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    direction: rtl; /* لضمان الاتجاه العربي */
+}
+
+#booking-form h2 {
+    color: #d35400; /* لون برتقالي متناسق مع موقعك */
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: right;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* لضمان عدم خروج المدخلات عن الحواف */
+}
+
+.btn-submit {
+    background-color: #d35400;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #e67e22;
+}
+/* فوتر */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #ffffff;
+  font-size: 14px;
+}
+/* 1. تعريف حركة "الطفو" (تخلي الصورة تطلع وتنزل لحالها) */
+@keyframes floating {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); } /* ترتفع فوق */
+  100% { transform: translateY(0px); } /* ترجع مكانها */
+}
+
+/* 2. تطبيق الحركة على الصورة تلقائياً */
+.main-img {
+  animation: floating 3s ease-in-out infinite; /* تتحرك للأبد كل 3 ثواني */
+}
+
+/* 3. تعريف حركة "النبض" للعنوان */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { 
+    transform: scale(1.05); 
+    color: #e67e22; /* يكبر شوي ويتغير لونه */
+  } 
+  100% { transform: scale(1); }
+}
+
+/* 4. تطبيق الحركة على العنوان الأساسي */
+h1 {
+  animation: pulse 2s infinite; /* ينبض كل ثانيتين */
+}
